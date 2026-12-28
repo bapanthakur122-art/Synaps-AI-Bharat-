@@ -775,3 +775,11 @@ async def camera_frame_meta_ws(websocket: WebSocket, session_id: str):
     except Exception as exc:
         logger.warning("camera_ws_error session_id=%s err=%s", session_id, exc)
         await websocket.close(code=1003)
+with open("index.html") as f:
+    html_content = f.read()
+
+
+@app.get("/")
+async def get():
+    return HTMLResponse(content=html__content)
+   
