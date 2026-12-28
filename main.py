@@ -62,6 +62,7 @@ from fastapi import (
     Depends,
     FastAPI,
     HTTPException,
+HTMLResponse
     Query,
     Request,
     Response,
