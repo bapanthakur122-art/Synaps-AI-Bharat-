@@ -62,7 +62,6 @@ from fastapi import (
     Depends,
     FastAPI,
     HTTPException,
-HTMLResponse
     Query,
     Request,
     Response,
@@ -72,7 +71,7 @@ HTMLResponse
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from passlib.context import CryptContext
 from pydantic import BaseModel, EmailStr, Field
