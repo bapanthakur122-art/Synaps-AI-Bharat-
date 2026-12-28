@@ -4,3 +4,4 @@ httpx
 pyjwt
 cryptography 
 passlib
+email-validator
