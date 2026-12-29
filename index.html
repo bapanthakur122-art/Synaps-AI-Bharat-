@@ -11,7 +11,7 @@
   const text = document.getElementById('userInput').value;
   const res = await fetch('/ask', {
     const data=await res.json();
-  document.getElementByld('response').textContent=Data.answer;
+  document.getElementByld('response').textContent=data.answer;
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({question: text}),
