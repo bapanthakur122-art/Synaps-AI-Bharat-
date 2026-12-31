@@ -547,7 +547,7 @@ async def _call_youtube(client: httpx.AsyncClient, prompt: str) -> Optional[str]
 @app.post("/ai/chat", tags=["Multi-Provider AI Gateway"])
 @app.post("/ask")
 async def ask_question(body:AIRequest):
-      return {"answer":body.question}
+      return {"answer":"hello world"}
 async def ai_chat(body: AIRequest, user: Dict[str, Any] = Depends(require_permissions("ai:chat"))):
     handlers = {
         "gemini": _call_gemini,
