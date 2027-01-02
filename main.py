@@ -71,7 +71,7 @@ from fastapi import (
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from passlib.context import CryptContext
 from pydantic import BaseModel, EmailStr, Field
@@ -778,6 +778,11 @@ async def camera_frame_meta_ws(websocket: WebSocket, session_id: str):
         await websocket.close(code=1003)
 with open("index.html") as f:
    html_content = f.read()
+
+
+@app.get("/app.js", include_in_schema=False)
+async def app_js():
+    return FileResponse("app.js", media_type="text/javascript")
 
 
 @app.get("/")
