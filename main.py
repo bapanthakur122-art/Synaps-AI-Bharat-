@@ -89,8 +89,7 @@ APP_NAME = "Synapse AI Bharat API"
 APP_VERSION = "1.0.0"
 DATA_REGION = os.getenv("DATA_REGION", "ap-south-1")
 GRIEVANCE_EMAIL = os.getenv("GRIEVANCE_OFFICER_EMAIL", "grievance@synapseaibharat.example")
-CORS_ORIGINS = ["synaps-ai-bharat-production.up.railway.app"
-    o.strip() for o in os.getenv("CORS_ORIGINS", "synaps-ai-bharat-production.up.railway.app").split(",") if o.strip()]
+CORS_ORIGINS = ["synaps-ai-bharat-production.up.railway.app"]
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
