@@ -542,11 +542,8 @@ async def _call_youtube(client: httpx.AsyncClient, prompt: str) -> Optional[str]
     return "Relevant YouTube learning videos:\n" + "\n".join(titles) if titles else None
 
 
-@app.post("/ai/chat", tags=["Multi-Provider AI Gateway"])
-@app.post("/ask")
-async def ask_question(body:AIRequest):
-      return {"answer":"hello world"}
-async def ai_chat(body: AIRequest, user: Dict[str, Any] = Depends(require_permissions("ai:chat"))):
+async def _generate_answer(body: AIRequest) -> tuple[str, str, List[str]]:
+    """Try each configured provider in order; return (provider, answer, errors)."""
     handlers = {
         "gemini": _call_gemini,
         "openai": _call_openai,
@@ -562,21 +559,30 @@ async def ai_chat(body: AIRequest, user: Dict[str, Any] = Depends(require_permis
             try:
                 result = await fn(client, body.prompt)
                 if result:
-                    return {
-                        "provider_used": provider,
-                        "user_id": user["user_id"],
-                        "response": result,
-                        "fallback_errors": errors,
-                    }
+                    return provider, result, errors
                 errors.append(f"{provider}: API key not configured")
             except Exception as exc:
                 errors.append(f"{provider}: {type(exc).__name__}")
+    demo = f"[Demo mode — set API keys in env] Received prompt: {body.prompt[:200]}"
+    return "demo_fallback", demo, errors
+
+
+@app.post("/ai/chat", tags=["Multi-Provider AI Gateway"])
+async def ai_chat(body: AIRequest, user: Dict[str, Any] = Depends(require_permissions("ai:chat"))):
+    provider, answer, errors = await _generate_answer(body)
     return {
-        "provider_used": "demo_fallback",
+        "provider_used": provider,
         "user_id": user["user_id"],
-        "response": f"[Demo mode — set API keys in env] Received prompt: {body.prompt[:200]}",
+        "response": answer,
         "fallback_errors": errors,
     }
+
+
+@app.post("/ask", tags=["Multi-Provider AI Gateway"])
+async def ask(body: AIRequest):
+    """Public endpoint used by the home page."""
+    _, answer, _ = await _generate_answer(body)
+    return {"response": answer}
 
 
 # ---------------------------------------------------------------------------
@@ -778,11 +784,6 @@ async def camera_frame_meta_ws(websocket: WebSocket, session_id: str):
         await websocket.close(code=1003)
 with open("index.html") as f:
    html_content = f.read()
-@app.post("/ask")
-async def ask(payload:dict):
-   prompt=payload.get("prompt")
-   return{"response":f"Answer for:{prompt}"}
-
 @app.get("/app.js", include_in_schema=False)
 async def app_js():
     return FileResponse("app.js", media_type="text/javascript")
