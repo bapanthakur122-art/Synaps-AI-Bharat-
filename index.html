@@ -7,17 +7,5 @@
     <div class="container"> <input type="text"id="userInput">
   <button type="submit">Submit</button>
     <div id="response"></div>
-  <script>document.querySelector('button[type="submit"]').addEventListener('click', async () => {
-  try{}catch(error) {document.getElementByld('response').textContent=error;}
-  const text = document.getElementById('userInput').value;
-  const res = await fetch('/ask', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({question: text}),
-  });
-  const data = await res.json();
-  document.getElementById('response').textContent = data.answer;
-});
-    
-  </script></body>
+  <script src="/app.js"></script></body>
 </html>
