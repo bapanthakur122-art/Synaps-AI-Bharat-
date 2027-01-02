@@ -29,10 +29,10 @@ Quick Start / Run Instructions:
    export YOUTUBE_API_KEY="your-youtube-key"
 
 3. Run in development:
-   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   uvicorn main:app --host 0.0.0.0 --${PORT:-8000}--reload
 
 4. Run in production:
-   uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4
+   uvicorn main:app --host 0.0.0.0 --${port 8000} --workers 4
 
 5. Open interactive API docs:
    http://localhost:8000/docs
@@ -89,8 +89,8 @@ APP_NAME = "Synapse AI Bharat API"
 APP_VERSION = "1.0.0"
 DATA_REGION = os.getenv("DATA_REGION", "ap-south-1")
 GRIEVANCE_EMAIL = os.getenv("GRIEVANCE_OFFICER_EMAIL", "grievance@synapseaibharat.example")
-CORS_ORIGINS = [
-    o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()
+CORS_ORIGINS = ["synaps-ai-bharat-production.up.railway.app
+    o.strip() for o in os.getenv("CORS_ORIGINS", "synaps-ai-bharat-production.up.railway.app").split(",") if o.strip()
 ]
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
