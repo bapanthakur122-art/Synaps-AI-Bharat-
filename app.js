@@ -6,7 +6,7 @@ document.querySelector('button[type="submit"]').addEventListener('click', async 
     return;
   }
   try {
-    const res = await fetch('/ask', {
+    const res = await fetch('https://synaps-ai-bharat-production.up.railway.app/ask', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({prompt}),
