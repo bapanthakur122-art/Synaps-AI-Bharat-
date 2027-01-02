@@ -13,7 +13,7 @@ document.querySelector('button[type="submit"]').addEventListener('click', async 
     });
     if (!res.ok) throw new Error(`Request failed (${res.status})`);
     const data = await res.json();
-    output.textContent = data.answer;
+    output.textContent = data.response;
   } catch (error) {
     output.textContent = error.message;
   }
